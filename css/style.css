@@ -1,0 +1,243 @@
+/* === 1. CORE SETUP === */
+:root {
+  --bg: #050505;
+  --text: #ffffff;
+  --accent: #a0a0a0;
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-blur: 20px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
+}
+
+/* === 2. THE NORTHERN LIGHTS ENGINE (Background) === */
+.gradient-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  overflow: hidden;
+  background: #000;
+}
+
+/* The Noise Overlay (Texture) */
+.noise-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='1'/%3E%3C/svg%3E");
+  z-index: 2;
+}
+
+/* The Moving Orbs */
+.g-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.6;
+  animation: move 20s infinite alternate;
+}
+
+.g1 {
+  background: radial-gradient(circle, #4a00e0, transparent 70%);
+  width: 800px;
+  height: 800px;
+  top: -200px;
+  left: -200px;
+  animation-duration: 25s;
+}
+
+.g2 {
+  background: radial-gradient(circle, #8e2de2, transparent 70%);
+  width: 600px;
+  height: 600px;
+  bottom: -100px;
+  right: -100px;
+  animation-duration: 18s;
+}
+
+.g3 {
+  background: radial-gradient(circle, #00d2ff, transparent 70%);
+  width: 500px;
+  height: 500px;
+  top: 40%;
+  left: 40%;
+  animation-duration: 30s;
+}
+
+@keyframes move {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(100px, 50px) scale(1.1);
+  }
+}
+
+/* === 3. TYPOGRAPHY & HERO === */
+h1,
+h2,
+h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+}
+
+section {
+  padding: 100px 5vw;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.reveal-text {
+  font-size: 8vw;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  /* Gradient Text */
+  background: linear-gradient(to right, #fff, #aaa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.indent {
+  margin-left: 10vw;
+}
+
+/* === 4. GLASS CARDS (Igloo Style) === */
+.gallery-container {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(400px, 1fr)
+  ); /* Responsive Grid */
+  gap: 20px;
+  margin-top: 50px;
+}
+
+.project-card {
+  /* GLASS EFFECT */
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+
+  padding: 40px;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.project-card h3 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #fff;
+}
+.project-card p {
+  color: var(--accent);
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+/* Tags */
+.tags span {
+  font-size: 0.75rem;
+  padding: 5px 15px;
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
+  margin-right: 5px;
+  background: rgba(0, 0, 0, 0.3);
+  text-transform: uppercase;
+}
+
+/* === 5. NAVIGATION === */
+.glass-nav {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 1200px;
+
+  /* Floating Glass Pill */
+  background: rgba(10, 10, 10, 0.5);
+  backdrop-filter: blur(15px);
+  border: 1px solid var(--glass-border);
+  border-radius: 100px;
+
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+}
+
+.nav-items a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* === 6. MODAL & FOOTER === */
+.footer-content {
+  text-align: center;
+  padding: 80px 20px;
+  border-top: 1px solid var(--glass-border);
+}
+.big-link {
+  font-size: 3rem;
+  color: #fff;
+  text-decoration: none;
+  font-family: "Space Grotesk";
+  border-bottom: 2px solid #fff;
+}
+
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(20px);
+  z-index: 2000;
+  justify-content: center;
+  align-items: center;
+}
+.show-flex {
+  display: flex !important;
+}
+
+.glass-panel {
+  background: rgba(20, 20, 20, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+}
