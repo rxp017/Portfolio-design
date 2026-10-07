@@ -1,0 +1,41 @@
+/* A quiet interaction layer over the established visual identity. */
+.pill-button,.nav-contact,.big-contact,.save-art {
+  translate: var(--magnet-x,0px) var(--magnet-y,0px);
+  transition: translate .35s cubic-bezier(.22,1,.36,1), transform .3s, background .2s, color .2s;
+}
+.project-card { perspective:1200px; }
+.project-visual {
+  transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+  transition:transform .5s cubic-bezier(.22,1,.36,1), box-shadow .5s;
+  isolation:isolate;
+}
+.project-visual.pointer-active { transition:transform .14s ease-out; box-shadow:0 16px 28px #24262012; }
+.project-visual:before {
+  content:''; position:absolute; inset:0; z-index:4; pointer-events:none; opacity:0;
+  background:radial-gradient(450px circle at var(--light-x,50%) var(--light-y,50%),#fff2,transparent 70%);
+  transition:opacity .35s;
+}
+.project-visual.pointer-active:before { opacity:1; }
+.project-visual .project-art { translate:var(--art-x,0px) var(--art-y,0px); transition:transform .8s cubic-bezier(.2,.6,.2,1),translate .45s ease-out; }
+.project-visual .project-open { background-color:transparent; }
+.about-monogram { translate:0 var(--scroll-drift,0px); }
+.scroll-word { color:#626659; transition:color .3s ease; }
+.scroll-word.lit { color:var(--ink); }
+.section-heading h2,.about-copy h2,.playground-copy h2,.contact-heading h2 { transition:translate .8s cubic-bezier(.22,1,.36,1),opacity .6s; }
+.section-heading:not(.section-arrived) h2,.about-grid:not(.section-arrived) .about-copy h2,.playground-grid:not(.section-arrived) h2,.contact-heading:not(.section-arrived) h2 { translate:0 18px; }
+.art-modes { display:flex; gap:5px; border:1px solid #617058; padding:4px; border-radius:100px; margin-bottom:26px; width:fit-content; }
+.art-modes button { display:flex; gap:24px; align-items:center; justify-content:space-between; border-radius:100px; padding:10px 15px; min-height:44px; font-size:11px; color:#c4d3b4; }
+.art-modes button span { font-size:14px; opacity:.7; }
+.art-modes button.active { background:#d2dfa8; color:#252f29; }
+.art-modes button:hover:not(.active) { background:#ffffff0a; }
+.word-input-wrap { margin-bottom:27px; }
+.word-input-wrap label { margin-bottom:8px; }
+#art-phrase { width:100%; padding:12px 0; border:0; border-bottom:1px solid #728068; background:none; border-radius:0; color:#eeede7; font-size:13px; }
+#art-phrase::placeholder { color:#b9c1b4; }
+@media (hover:none), (pointer:coarse) {
+  .project-visual { transform:none!important; }
+  .project-visual:before { display:none; }
+}
+@media(max-width:760px) { .art-modes { margin-bottom:23px; } .art-modes button { min-height:44px; } }
+@media(min-width:761px) and (max-width:1100px) { #sculpture,.sculpture-fallback { left:0; right:0; } }
+

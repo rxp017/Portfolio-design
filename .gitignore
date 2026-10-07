@@ -1,0 +1,10 @@
+node_modules/
+dist/
+verification/
+*.log
+.env
+.env.*
+!.env.example
+.vercel/
+.vite/
+*.tsbuildinfo
